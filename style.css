@@ -1,0 +1,525 @@
+/* =========================
+   IPCL PEN WORLD CUP 2026
+========================= */
+
+:root{
+--bg:#070b14;
+--card:rgba(255,255,255,.08);
+--card2:rgba(255,255,255,.12);
+--text:#ffffff;
+--gold:#FFD700;
+--accent:#00d4ff;
+--shadow:0 15px 40px rgba(0,0,0,.35);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:
+radial-gradient(circle at top,#1d2a44,#070b14 55%);
+color:var(--text);
+overflow-x:hidden;
+padding-bottom:120px;
+min-height:100vh;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-track{
+background:#111;
+}
+
+::-webkit-scrollbar-thumb{
+background:gold;
+border-radius:50px;
+}
+
+/* =========================
+   LOADER
+========================= */
+
+#loader{
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:999999;
+transition:.7s;
+}
+
+.loader-content{
+text-align:center;
+}
+
+.loader-trophy{
+font-size:90px;
+animation:spin 4s linear infinite;
+}
+
+.loader-content h1{
+color:gold;
+font-size:3rem;
+margin-top:10px;
+}
+
+.loader-content p{
+opacity:.8;
+margin-top:10px;
+}
+
+.loader-bar{
+width:260px;
+height:10px;
+background:#222;
+margin-top:20px;
+border-radius:50px;
+overflow:hidden;
+}
+
+.loader-progress{
+height:100%;
+background:linear-gradient(90deg,gold,#fff);
+animation:loading 3s forwards;
+}
+
+@keyframes loading{
+from{width:0;}
+to{width:100%;}
+}
+
+@keyframes spin{
+100%{
+transform:rotate(360deg);
+}
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+position:relative;
+}
+
+.hero-content{
+text-align:center;
+width:100%;
+max-width:900px;
+}
+
+.hero-trophy{
+font-size:120px;
+animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+50%{
+transform:translateY(-15px);
+}
+}
+
+.hero h1{
+font-size:4rem;
+font-weight:900;
+line-height:1.1;
+background:linear-gradient(90deg,gold,#fff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+margin-top:15px;
+font-size:1.1rem;
+opacity:.8;
+}
+
+.champion-banner{
+margin-top:30px;
+padding:25px;
+background:var(--card);
+backdrop-filter:blur(20px);
+border-radius:25px;
+box-shadow:var(--shadow);
+border:1px solid rgba(255,255,255,.1);
+}
+
+.champion-banner h2{
+font-size:2rem;
+color:gold;
+margin-top:10px;
+}
+
+/* =========================
+   COUNTDOWN
+========================= */
+
+.countdown-card{
+margin-top:20px;
+padding:25px;
+background:var(--card);
+border-radius:25px;
+backdrop-filter:blur(20px);
+box-shadow:var(--shadow);
+}
+
+#countdown{
+font-size:2rem;
+font-weight:800;
+color:gold;
+margin:15px 0;
+}
+
+/* =========================
+   STATS
+========================= */
+
+.stats{
+padding:20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+}
+
+.stat-card{
+background:var(--card);
+backdrop-filter:blur(20px);
+padding:25px;
+border-radius:25px;
+text-align:center;
+box-shadow:var(--shadow);
+transition:.3s;
+}
+
+.stat-card:hover{
+transform:translateY(-8px);
+}
+
+.stat-card h2{
+font-size:2rem;
+color:gold;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+.section{
+padding:30px 20px;
+}
+
+.section-title{
+font-size:2rem;
+font-weight:800;
+margin-bottom:20px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:15px;
+}
+
+.card{
+background:var(--card);
+padding:25px;
+border-radius:25px;
+backdrop-filter:blur(20px);
+box-shadow:var(--shadow);
+transition:.3s;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card h1{
+margin-top:10px;
+color:gold;
+}
+
+.champion{
+border:2px solid gold;
+box-shadow:0 0 30px rgba(255,215,0,.3);
+}
+
+/* =========================
+   BRACKET
+========================= */
+
+.bracket{
+display:grid;
+gap:15px;
+}
+
+.match{
+background:var(--card);
+padding:20px;
+border-radius:20px;
+font-weight:600;
+}
+
+.winner{
+border-left:5px solid gold;
+}
+
+/* =========================
+   ANTHEM
+========================= */
+
+.anthem-card{
+background:var(--card);
+padding:25px;
+border-radius:25px;
+backdrop-filter:blur(20px);
+}
+
+audio{
+width:100%;
+margin-bottom:20px;
+}
+
+.lyrics{
+line-height:2;
+}
+
+/* =========================
+   FLOATING TROPHY
+========================= */
+
+.floating-cup{
+position:fixed;
+right:20px;
+bottom:110px;
+width:65px;
+height:65px;
+border:none;
+border-radius:50%;
+background:gold;
+font-size:30px;
+cursor:pointer;
+box-shadow:
+0 0 20px gold,
+0 0 50px rgba(255,215,0,.4);
+z-index:999;
+animation:float 2s infinite;
+}
+
+/* =========================
+   TELEGRAM STYLE FLOATING NAV
+========================= */
+
+.bottom-nav{
+position:fixed;
+left:50%;
+transform:translateX(-50%);
+bottom:18px;
+width:92%;
+max-width:540px;
+height:75px;
+background:rgba(20,20,20,.82);
+backdrop-filter:blur(25px);
+border-radius:30px;
+display:flex;
+justify-content:space-around;
+align-items:center;
+z-index:9999;
+box-shadow:
+0 15px 40px rgba(0,0,0,.4),
+0 0 20px rgba(255,215,0,.1);
+border:1px solid rgba(255,255,255,.08);
+}
+
+.bottom-nav a{
+text-decoration:none;
+color:#999;
+font-size:11px;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:3px;
+transition:.25s;
+}
+
+.bottom-nav span{
+font-size:22px;
+}
+
+.bottom-nav a:hover{
+transform:translateY(-4px);
+color:white;
+}
+
+.bottom-nav .active{
+color:gold;
+}
+
+.bottom-nav .active span{
+text-shadow:
+0 0 10px gold,
+0 0 20px gold;
+}
+
+/* =========================
+   PARTICLES
+========================= */
+
+#particles{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:-1;
+overflow:hidden;
+}
+
+#particles::before{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle,gold 1px,transparent 1px);
+background-size:50px 50px;
+opacity:.06;
+animation:moveParticles 60s linear infinite;
+}
+
+@keyframes moveParticles{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(-500px);
+}
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:2.3rem;
+}
+
+.hero-trophy{
+font-size:90px;
+}
+
+.section-title{
+font-size:1.6rem;
+}
+
+#countdown{
+font-size:1.5rem;
+}
+
+.champion-banner h2{
+font-size:1.5rem;
+}
+
+.bottom-nav{
+height:70px;
+width:94%;
+}
+
+.bottom-nav span{
+font-size:20px;
+}
+
+}
+
+@media(max-width:480px){
+
+.hero{
+padding-top:50px;
+}
+
+.hero h1{
+font-size:1.9rem;
+}
+
+.hero p{
+font-size:.95rem;
+}
+
+.stat-card h2{
+font-size:1.5rem;
+}
+
+.card{
+padding:20px;
+}
+
+}
+/* PROFILE MODAL */
+
+#profileModal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.7);
+backdrop-filter:blur(10px);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:999999;
+}
+
+.profile-card{
+width:90%;
+max-width:350px;
+background:rgba(20,20,20,.95);
+padding:25px;
+border-radius:25px;
+text-align:center;
+color:white;
+position:relative;
+border:1px solid rgba(255,255,255,.1);
+}
+
+.profile-avatar{
+width:90px;
+height:90px;
+margin:auto;
+border-radius:50%;
+background:gold;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:40px;
+margin-bottom:15px;
+}
+
+#closeProfile{
+position:absolute;
+right:15px;
+top:15px;
+background:none;
+border:none;
+color:white;
+font-size:20px;
+cursor:pointer;
+}
